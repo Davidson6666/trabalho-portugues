@@ -1,56 +1,57 @@
 [
   {
-    "id": "carta",
+    "id": "depoimento-theo",
     "order": 1,
-    "title": "Carta (TODO: título)",
-    "genre": "Carta",
-    "author": "membro-1",
+    "title": "Depoimento sobre Quincas Borba",
+    "genre": "Depoimento",
+    "author": "theo",
     "paragraphs": [
-      "TODO: cole aqui o primeiro parágrafo do texto. Cada parágrafo é um item da lista \"paragraphs\". Textos longos são divididos em páginas automaticamente.",
-      "TODO: segundo parágrafo. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-      "TODO: terceiro parágrafo. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      "Sinceramente, quando comecei a ler, pensei ser somente mais um romance meio genérico. É evidente um certo medo diante das linguagens arcaicas presentes no livro, no entanto, a história começa a fazer sentido. Acompanhar Rubião, professor pobre que de repente fica rico e todo-poderoso e por fim perde tudo, tudo isso em um certo período de tempo e de certo modo triste e engraçado.",
+      "“Ao vencedor, as batatas” é definitivamente uma das expressões mais marcantes. A filosofia abordada no livro consegue trazer reflexão ao mesmo tempo que se mostra um elemento-chave para todo o romance."
     ]
   },
   {
-    "id": "romance",
+    "id": "depoimento-heloyse",
     "order": 2,
-    "title": "Trecho de romance (TODO: título)",
-    "genre": "Romance",
-    "author": "membro-2",
+    "title": "Depoimento da leitura de Quincas Borba",
+    "genre": "Depoimento",
+    "author": "heloyse",
     "paragraphs": [
-      "TODO: cole aqui o primeiro parágrafo do texto. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-      "TODO: segundo parágrafo. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
-      "TODO: terceiro parágrafo. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur."
+      "Confesso que li Quincas Borba, de Machado de Assis, como leitura obrigatória indicada pelo professor de Português. O livro conta a história de Rubião, um simples professor que herda a fortuna do filósofo Quincas Borba, com a condição de cuidar de seu cachorro, que possuía o mesmo nome. No Rio de Janeiro, é explorado por falsos amigos, perde tudo e enlouquece, crendo ser Napoleão III.",
+      "O que mais me chamou atenção foi como Rubião rapidamente se desapega do passado, assumindo a postura de um capitalista vaidoso. Também é impressionante sua ingenuidade e a forma como usa o humanitismo, repetindo “ao vencedor, as batatas”, até a morte.",
+      "Achei o fim justo: os espertos ficam com tudo e os ingênuos com nada. Mas senti dó do cachorro, que morre procurando seu dono.",
+      "A obra é quase um “spin-off” de Memórias Póstumas de Brás Cubas, onde Quincas Borba já aparecia. O livro mostra como o dinheiro molda as pessoas e atrai falsos colegas. Recomendo a leitura para estudantes do ensino médio, por fazer parte dos clássicos da literatura brasileira e por Machado de Assis ser um importante autor negro."
     ]
   },
   {
-    "id": "resenha",
+    "id": "depoimento-victor",
     "order": 3,
-    "title": "Resenha (TODO: título)",
-    "genre": "Resenha",
-    "author": "membro-3",
+    "title": "Depoimento sobre Quincas Borba",
+    "genre": "Depoimento",
+    "author": "victor",
     "paragraphs": [
-      "TODO: cole aqui o primeiro parágrafo do texto.",
-      "TODO: segundo parágrafo. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident."
+      "Quincas Borba é um livro escrito por Machado de Assis que começa com uma história de amizade e termina como uma lição sobre ambição.",
+      "Rubião, o protagonista, herda uma fortuna e logo se deixa enganar pela vaidade, pelo desejo de ser admirado e pela cobiça de quem não é amigo. Machado de Assis escreve com ironia, quase cruel, fazendo o leitor rir de Rubião. A filosofia do humanitismo, “ao vencedor, as batatas”, não agrada à primeira vista; porém o livro mostra que ela não está tão distante da forma como os personagens se comportam.",
+      "Achei o livro inquietante, mas com bom sentido. É um livro que deixa uma pergunta incômoda sobre o que realmente buscamos quando desejamos riqueza. Recomendo para quem gosta de um narrador que não tem pressa de ser simpático e prefere incomodar."
     ]
   },
   {
-    "id": "texto-4",
+    "id": "depoimento-gabriel",
     "order": 4,
-    "title": "Texto do integrante 4 (TODO: título)",
-    "genre": "Crônica (TODO: gênero)",
-    "author": "membro-4",
+    "title": "Depoimento sobre Quincas Borba",
+    "genre": "Depoimento",
+    "author": "gabriel",
     "paragraphs": [
-      "TODO: cole aqui o primeiro parágrafo do texto.",
-      "TODO: segundo parágrafo. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae."
+      "O livro Quincas Borba, de Machado de Assis, é uma excelente obra literária, muito bem escrita e um tanto curiosa. Achei muito legal a união que Machado de Assis faz entre as histórias de Brás Cubas e de Quincas Borba, deixando inúmeras referências e até um pedido ao leitor: que leia Memórias Póstumas de Brás Cubas. Outro exemplo é a carta em que Quincas Borba, prestes a morrer, fala que era Santo Agostinho, pois os dois tinham pegado algo que não era deles quando jovens. Santo Agostinho, aos 16 anos, pegou umas peras de um vizinho junto com os amigos, não por fome, mas pelo prazer de fazer algo proibido, coisa de que se arrependeu e que contou depois no livro Confissões. Já Quincas Borba afanou o relógio de seu amigo Brás Cubas, fato importante em Memórias Póstumas.",
+      "Em resumo, o livro é muito bom: a escrita é muito bonita e elegante, e os livros são muito bem conectados, porém a leitura não é das mais fáceis. Indico esse livro para todo mundo que queira ler algo bom, mas, para maior proveito, recomendo ler antes Memórias Póstumas de Brás Cubas."
     ]
   },
   {
     "id": "texto-5",
     "order": 5,
-    "title": "Texto do integrante 5 (TODO: título)",
-    "genre": "Crônica (TODO: gênero)",
-    "author": "membro-5",
+    "title": "Depoimento de David (TODO)",
+    "genre": "Depoimento",
+    "author": "david",
     "paragraphs": [
       "TODO: cole aqui o primeiro parágrafo do texto.",
       "TODO: segundo parágrafo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."

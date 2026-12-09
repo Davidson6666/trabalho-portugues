@@ -1,37 +1,37 @@
 [
   {
-    "id": "membro-1",
-    "name": "Integrante 1 (TODO)",
-    "role": "Função no grupo (TODO)",
-    "bio": "TODO: escreva aqui uma bio curta, com duas ou três frases sobre o integrante.",
-    "photo": "/images/placeholder-member.svg"
+    "id": "gabriel",
+    "name": "Gabriel",
+    "role": "Integrante do grupo",
+    "bio": "Sorri como quem já leu o livro inteiro e ainda acha que a prova vai ser tranquila. Os óculos denunciam: enxergou o fim do Rubião a três capítulos de distância e não avisou ninguém.",
+    "photo": "/images/membros/gabriel.webp"
   },
   {
-    "id": "membro-2",
-    "name": "Integrante 2 (TODO)",
-    "role": "Função no grupo (TODO)",
-    "bio": "TODO: escreva aqui uma bio curta, com duas ou três frases sobre o integrante.",
-    "photo": "/images/placeholder-member.svg"
+    "id": "heloyse",
+    "name": "Heloyse Angelina Ferreira",
+    "role": "Integrante do grupo",
+    "bio": "Apoia o rosto na mão com a calma de quem sabe que o humanitismo vence de qualquer jeito. Fala de dinheiro e falsos amigos com ar de quem entende do assunto, mas é a única que sentiu dó do cachorro.",
+    "photo": "/images/membros/heloyse.webp"
   },
   {
-    "id": "membro-3",
-    "name": "Integrante 3 (TODO)",
-    "role": "Função no grupo (TODO)",
-    "bio": "TODO: escreva aqui uma bio curta, com duas ou três frases sobre o integrante.",
-    "photo": "/images/placeholder-member.svg"
+    "id": "theo",
+    "name": "Theo Lonkoski",
+    "role": "Integrante do grupo",
+    "bio": "Uma mão na cabeça, fone no ouvido, cara de quem ainda pergunta se Machado de Assis tem versão em podcast. Ouviu “ao vencedor, as batatas” e ficou na dúvida se a batata era dele.",
+    "photo": "/images/membros/theo.webp"
   },
   {
-    "id": "membro-4",
-    "name": "Integrante 4 (TODO)",
-    "role": "Função no grupo (TODO)",
-    "bio": "TODO: escreva aqui uma bio curta, com duas ou três frases sobre o integrante.",
-    "photo": "/images/placeholder-member.svg"
+    "id": "victor",
+    "name": "Victor Hugo",
+    "role": "Integrante do grupo",
+    "bio": "Aparece de perfil e na penumbra, como o narrador que prefere incomodar a ser simpático. O fotógrafo, pelo visto, também não tinha pressa de acender a luz.",
+    "photo": "/images/membros/victor.webp"
   },
   {
-    "id": "membro-5",
-    "name": "Integrante 5 (TODO)",
-    "role": "Função no grupo (TODO)",
-    "bio": "TODO: escreva aqui uma bio curta, com duas ou três frases sobre o integrante.",
-    "photo": "/images/placeholder-member.svg"
+    "id": "david",
+    "name": "David",
+    "role": "Integrante do grupo",
+    "bio": "Almoça ao ar livre, à sombra de uma árvore, com a serenidade de um Rubião antes da herança. Para ele, ao vencedor, as batatas, mas o frango é sagrado e ninguém toca.",
+    "photo": "/images/membros/david.webp"
   }
 ]

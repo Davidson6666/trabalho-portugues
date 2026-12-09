@@ -7,7 +7,7 @@ Com `npm run dev` rodando, o site recarrega sozinho.
 > Dica: os arquivos `.json` exigem aspas duplas e vírgula entre os itens (mas **sem** vírgula depois do último).
 > Se o site parar de abrir depois de uma edição, confira as vírgulas e as aspas.
 
-## Tema, título e nome do grupo (`site.json`)
+## Tema, título e escola (`site.json`)
 
 | Campo | O que é |
 |---|---|
@@ -15,7 +15,6 @@ Com `npm run dev` rodando, o site recarrega sozinho.
 | `bookAuthor` | Autor da obra (aparece na capa) |
 | `theme` | Tema do trabalho |
 | `subtitle` | Subtítulo da abertura. `{tema}` é trocado automaticamente pelo valor de `theme` |
-| `groupName` | Nome do grupo (folha de rosto e créditos) |
 | `school` | Escola / turma (folha de rosto e créditos) |
 | `year` | Ano |
 

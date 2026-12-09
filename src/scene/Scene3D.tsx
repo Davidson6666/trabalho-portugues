@@ -41,13 +41,50 @@ const BLOCK = 0.42; // espessura do bloco de páginas
 
 const CAM_CLOSED = new THREE.Vector3(0, 6.2, 5.4);
 const CAM_OPEN = new THREE.Vector3(0, 8.4, 1.2);
+// Ponto de partida da entrada em cena: mais alto e mais longe; a câmera desce até a capa
+const CAM_FAR_MUL = new THREE.Vector3(0.9, 1.35, 1.3);
+
+/** Cantos de latão (triângulos) nos 4 cantos de uma capa; `down` vira para a face de baixo. */
+function Corners({ w, h, y, down }: { w: number; h: number; y: number; down?: boolean }) {
+  const geo = useMemo(() => {
+    const L = 0.46;
+    const sh = new THREE.Shape();
+    sh.moveTo(0, 0);
+    sh.lineTo(L, 0);
+    sh.lineTo(0, L);
+    sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: false });
+    g.rotateX(-Math.PI / 2); // deita no plano XZ, extrude para cima; o ângulo reto fica na origem
+    return g;
+  }, []);
+  const corners: [number, number][] = [
+    [-1, -1],
+    [1, -1],
+    [-1, 1],
+    [1, 1],
+  ];
+  return (
+    <group position={[0, y, 0]} scale={[1, down ? -1 : 1, 1]}>
+      {corners.map(([sx, sz]) => (
+        <mesh key={`${sx}${sz}`} geometry={geo} position={[sx * w, 0, sz * h]} scale={[-sx, 1, sz]}>
+          <meshStandardMaterial color="#c9a45c" roughness={0.3} metalness={0.3} emissive="#2a1c06" side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
 
 function Book({ phase, closeMode, reducedMotion, onRequestOpen, onOpened, onClosed, onTexturesReady }: Omit<Props, 'theme' | 'particles' | 'onReady'> & { onTexturesReady: () => void }) {
   const group = useRef<THREE.Group>(null);
   const hinge = useRef<THREE.Group>(null);
   const coverTopMat = useRef<THREE.MeshStandardMaterial>(null);
   const blockTopMat = useRef<THREE.MeshStandardMaterial>(null);
+  const shadow = useRef<THREE.Mesh>(null);
   const { camera, gl, size } = useThree();
+  // "Trilho" da câmera: o GSAP anima este vetor; o parallax do mouse é somado por cima a cada frame
+  const rig = useRef(CAM_CLOSED.clone());
+  const parallax = useRef({ x: 0, y: 0 });
+  const entered = useRef(false);
   const [textures, setTextures] = useState<null | ReturnType<typeof makeTextures>>(null);
 
   // Em telas estreitas (celular em pé) a câmera se afasta para o livro caber
@@ -55,10 +92,24 @@ function Book({ phase, closeMode, reducedMotion, onRequestOpen, onOpened, onClos
   const camClosed = useMemo(() => CAM_CLOSED.clone().multiplyScalar(Math.max(1, 0.8 / aspect)), [aspect]);
   const camOpen = useMemo(() => CAM_OPEN.clone().multiplyScalar(Math.max(1, 1.25 / aspect)), [aspect]);
   useEffect(() => {
-    if (phase === 'intro' || phase === 'cover') camera.position.copy(camClosed);
-    if (phase === 'reading') camera.position.copy(camOpen);
+    if (phase === 'intro') rig.current.copy(camClosed).multiply(CAM_FAR_MUL);
+    else if (phase === 'cover') rig.current.copy(camClosed);
+    if (phase === 'reading') rig.current.copy(camOpen);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [camClosed, camOpen]);
+
+  /* Entrada em cena: quando a abertura termina, a câmera desce devagar até a capa (só na 1ª vez) */
+  useEffect(() => {
+    if (phase !== 'cover' || entered.current) return;
+    entered.current = true;
+    if (reducedMotion) {
+      rig.current.copy(camClosed);
+      return;
+    }
+    const tw = gsap.to(rig.current, { x: camClosed.x, y: camClosed.y, z: camClosed.z, duration: 3, ease: 'power3.out' });
+    return () => void tw.kill();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
   const hovered = useRef(false);
   const drag = useRef<{ x: number; angle: number } | null>(null);
 
@@ -85,8 +136,9 @@ function Book({ phase, closeMode, reducedMotion, onRequestOpen, onOpened, onClos
       g.visible = true;
       const tl = gsap.timeline({ onComplete: onOpened });
       tl.to(h.rotation, { z: Math.PI, duration: 1.5 * d, ease: 'power2.inOut' }, 0)
-        .to(g.position, { x: BW / 2, duration: 1.5 * d, ease: 'power2.inOut' }, 0)
-        .to(camera.position, { x: camOpen.x, y: camOpen.y, z: camOpen.z, duration: 1.7 * d, ease: 'power2.inOut' }, 0.1 * d);
+        .to(g.position, { x: BW / 2, y: 0, duration: 1.5 * d, ease: 'power2.inOut' }, 0)
+        .to(g.rotation, { x: 0, z: 0, duration: 0.5 * d, ease: 'power2.out' }, 0)
+        .to(rig.current, { x: camOpen.x, y: camOpen.y, z: camOpen.z, duration: 1.7 * d, ease: 'power2.inOut' }, 0.1 * d);
       return () => void tl.kill();
     }
     if (phase === 'reading') {
@@ -94,7 +146,7 @@ function Book({ phase, closeMode, reducedMotion, onRequestOpen, onOpened, onClos
       g.visible = false;
       h.rotation.z = Math.PI;
       g.position.x = BW / 2;
-      camera.position.copy(camOpen);
+      rig.current.copy(camOpen);
     }
     if (phase === 'closing' && closeMode === 'back' && textures) {
       /*
@@ -112,14 +164,22 @@ function Book({ phase, closeMode, reducedMotion, onRequestOpen, onOpened, onClos
       g.position.set(-BW / 2, 0, 0);
       g.rotation.set(0, 0, 0);
       h.rotation.z = Math.PI;
-      if (coverTopMat.current) coverTopMat.current.map = textures.plain;
+      if (coverTopMat.current) {
+        coverTopMat.current.map = textures.plain;
+        coverTopMat.current.bumpMap = textures.plainBump;
+        coverTopMat.current.roughnessMap = textures.plainRough;
+      }
       if (blockTopMat.current) blockTopMat.current.map = textures.last;
       const restore = () => {
         g.scale.x = 1;
         g.rotation.set(0, 0, 0);
         g.position.set(0, 0, 0);
         h.rotation.z = 0;
-        if (coverTopMat.current) coverTopMat.current.map = textures.cover;
+        if (coverTopMat.current) {
+          coverTopMat.current.map = textures.cover;
+          coverTopMat.current.bumpMap = textures.coverBump;
+          coverTopMat.current.roughnessMap = textures.coverRough;
+        }
         if (blockTopMat.current) blockTopMat.current.map = textures.first;
       };
       const flipAt = 1.45 * d;
@@ -130,7 +190,7 @@ function Book({ phase, closeMode, reducedMotion, onRequestOpen, onOpened, onClos
         },
       });
       tl.to(h.rotation, { z: 0, duration: 1.25 * d, ease: 'power2.inOut' }, 0.15 * d)
-        .to(camera.position, { x: camClosed.x, y: camClosed.y, z: camClosed.z, duration: 2.6 * d, ease: 'power2.inOut' }, 0)
+        .to(rig.current, { x: camClosed.x, y: camClosed.y, z: camClosed.z, duration: 2.6 * d, ease: 'power2.inOut' }, 0)
         // Vira no ar: sobe, gira sobre a lombada e pousa no centro
         .to(g.rotation, { z: -Math.PI, duration: 1.4 * d, ease: 'power2.inOut' }, flipAt)
         .to(g.position, { x: 0, duration: 1.4 * d, ease: 'power2.inOut' }, flipAt)
@@ -149,14 +209,42 @@ function Book({ phase, closeMode, reducedMotion, onRequestOpen, onOpened, onClos
       const tl = gsap.timeline({ onComplete: onClosed });
       tl.to(h.rotation, { z: 0, duration: 1.3 * d, ease: 'power2.inOut' }, 0.15 * d)
         .to(g.position, { x: 0, duration: 1.3 * d, ease: 'power2.inOut' }, 0.15 * d)
-        .to(camera.position, { x: camClosed.x, y: camClosed.y, z: camClosed.z, duration: 1.5 * d, ease: 'power2.inOut' }, 0);
+        .to(rig.current, { x: camClosed.x, y: camClosed.y, z: camClosed.z, duration: 1.5 * d, ease: 'power2.inOut' }, 0);
       return () => void tl.kill();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, camera, reducedMotion, onOpened, onClosed, closeMode]);
 
-  useFrame((state) => {
+  useFrame((state, dt) => {
+    const k = 1 - Math.pow(0.002, dt); // suavização independente do FPS
+    const t = state.clock.elapsedTime;
+    // Câmera: trilho (GSAP) + parallax do mouse e leve balanço "de respiração" (só com a capa fechada)
+    const live = phase === 'cover' && !reducedMotion;
+    const px = parallax.current;
+    px.x += ((live ? state.pointer.x * 0.5 + Math.sin(t * 0.35) * 0.12 : 0) - px.x) * k;
+    px.y += ((live ? state.pointer.y * 0.2 + Math.sin(t * 0.27) * 0.06 : 0) - px.y) * k;
+    camera.position.set(rig.current.x + px.x, rig.current.y + px.y, rig.current.z);
     camera.lookAt(0, 0, 0);
+
+    // Livro: inclina de leve para o lado do ponteiro e sobe o necessário para não afundar na mesa
+    const g = group.current;
+    if (g && phase === 'cover' && !reducedMotion) {
+      const on = hovered.current && !drag.current;
+      g.rotation.x += ((on ? state.pointer.y * 0.035 : 0) - g.rotation.x) * k;
+      g.rotation.z += ((on ? state.pointer.x * 0.03 : 0) - g.rotation.z) * k;
+      const lift = Math.abs(g.rotation.x) * (BH / 2) + Math.abs(g.rotation.z) * (BW / 2);
+      g.position.y += (lift - g.position.y) * k;
+    }
+    // Sombra de contato: acompanha o livro; some e se espalha quando ele sobe
+    const sh = shadow.current;
+    if (sh && g) {
+      const up = Math.max(0, g.position.y);
+      sh.visible = g.visible;
+      sh.position.x = g.position.x;
+      sh.scale.setScalar(1 + up * 0.3);
+      (sh.material as THREE.MeshBasicMaterial).opacity = 0.62 / (1 + up * 1.6);
+    }
+
     const h = hinge.current;
     if (!h || phase !== 'cover' || drag.current) return;
     // Capa "respira" levemente ao passar o mouse (convite para abrir)
@@ -191,9 +279,14 @@ function Book({ phase, closeMode, reducedMotion, onRequestOpen, onOpened, onClos
   const setCursor = (c: string) => (gl.domElement.style.cursor = c);
 
   if (!textures) return null;
-  const { cover, coverFlip, plain, inner, edges, first } = textures;
+  const { cover, coverFlip, plain, inner, edges, coverBump, coverBumpFlip, coverRough, coverRoughFlip, first } = textures;
 
   return (
+    <>
+    <mesh ref={shadow} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0]} renderOrder={1}>
+      <planeGeometry args={[BW + 1.4, BH + 1.4]} />
+      <meshBasicMaterial map={textures.shadow} transparent opacity={0.62} depthWrite={false} />
+    </mesh>
     <group ref={group} position={[0, 0, 0]} visible={phase !== 'reading'}>
       {/* Contracapa (face de baixo com a capa: aparece depois da virada no fim do livro) */}
       <mesh position={[0, BOARD / 2, 0]} castShadow receiveShadow>
@@ -201,9 +294,10 @@ function Book({ phase, closeMode, reducedMotion, onRequestOpen, onOpened, onClos
         <meshStandardMaterial attach="material-0" map={plain} roughness={0.7} />
         <meshStandardMaterial attach="material-1" map={plain} roughness={0.7} />
         <meshStandardMaterial attach="material-2" map={plain} roughness={0.7} />
-        <meshStandardMaterial attach="material-3" map={coverFlip} roughness={0.55} metalness={0.05} />
+        <meshStandardMaterial attach="material-3" map={coverFlip} bumpMap={coverBumpFlip} bumpScale={2.2} roughnessMap={coverRoughFlip} roughness={1} metalness={0.05} />
         <meshStandardMaterial attach="material-4" map={plain} roughness={0.7} />
         <meshStandardMaterial attach="material-5" map={plain} roughness={0.7} />
+        <Corners w={(BW + 0.08) / 2} h={(BH + 0.12) / 2} y={-BOARD / 2} down />
       </mesh>
       {/* Bloco de páginas: bordas listradas, topo com a primeira página */}
       <mesh position={[0.02, BOARD + BLOCK / 2, 0]} castShadow receiveShadow>
@@ -238,18 +332,30 @@ function Book({ phase, closeMode, reducedMotion, onRequestOpen, onOpened, onClos
           <boxGeometry args={[BW + 0.08, BOARD, BH + 0.12]} />
           <meshStandardMaterial attach="material-0" map={plain} />
           <meshStandardMaterial attach="material-1" map={plain} />
-          <meshStandardMaterial ref={coverTopMat} attach="material-2" map={cover} roughness={0.55} metalness={0.05} />
+          <meshStandardMaterial ref={coverTopMat} attach="material-2" map={cover} bumpMap={coverBump} bumpScale={2.2} roughnessMap={coverRough} roughness={1} metalness={0.05} />
           <meshStandardMaterial attach="material-3" map={inner} roughness={0.9} />
           <meshStandardMaterial attach="material-4" map={plain} />
           <meshStandardMaterial attach="material-5" map={plain} />
+          <Corners w={(BW + 0.08) / 2} h={(BH + 0.12) / 2} y={BOARD / 2} />
         </mesh>
       </group>
     </group>
+    </>
   );
 }
 
 function makeTextures() {
-  const cover = tex.leatherCover(content.site.bookTitle, content.site.bookAuthor);
+  const { bookTitle, bookAuthor } = content.site;
+  const cover = tex.leatherCover(bookTitle, bookAuthor);
+  const flipV = (t: THREE.Texture) => {
+    const f = t.clone();
+    f.repeat.set(1, -1);
+    f.offset.set(0, 1);
+    f.needsUpdate = true;
+    return f;
+  };
+  const coverBump = tex.leatherBump(bookTitle, bookAuthor);
+  const coverRough = tex.leatherRough(bookTitle, bookAuthor);
   // Mesma capa, invertida na vertical: vai na face de baixo da contracapa
   // (depois da virada do fim do livro ela fica para cima, na orientação certa)
   const coverFlip = cover.clone();
@@ -259,6 +365,13 @@ function makeTextures() {
   return {
     cover,
     coverFlip,
+    coverBump,
+    coverBumpFlip: flipV(coverBump),
+    coverRough,
+    coverRoughFlip: flipV(coverRough),
+    plainBump: tex.leatherBump('', '', false),
+    plainRough: tex.leatherRough('', '', false),
+    shadow: tex.contactShadow(),
     plain: tex.leatherPlain(),
     inner: tex.endpaper(),
     edges: tex.pageEdges(),

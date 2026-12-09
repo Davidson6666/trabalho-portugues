@@ -34,7 +34,6 @@ function TitlePage() {
       <Flourish />
       <p className="fx-title-theme">{site.subtitle}</p>
       <div className="fx-title-group">
-        <p className="fx-small-caps">{site.groupName}</p>
         <ul>
           {members.map((m) => (
             <li key={m.id}>{m.name}</li>
@@ -152,7 +151,6 @@ function Credits({ onCloseBook }: { onCloseBook: () => void }) {
       <p className="fx-small-caps">Fim</p>
       <h2>Créditos</h2>
       <Flourish />
-      <p className="fx-credits-group">{site.groupName}</p>
       <ul className={cols2 ? 'cols2' : undefined}>
         {members.map((m) => (
           <li key={m.id}>
