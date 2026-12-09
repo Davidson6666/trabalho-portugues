@@ -1,37 +1,37 @@
 [
   {
-    "id": "membro-1",
-    "name": "Integrante 1 (TODO)",
-    "role": "Função no grupo (TODO)",
-    "bio": "TODO: escreva aqui uma bio curta, com duas ou três frases sobre o integrante.",
-    "photo": "/images/placeholder-member.svg"
+    "id": "gabriel",
+    "name": "Gabriel",
+    "role": "Integrante do grupo",
+    "bio": "",
+    "photo": "/images/membros/gabriel.webp"
   },
   {
-    "id": "membro-2",
-    "name": "Integrante 2 (TODO)",
-    "role": "Função no grupo (TODO)",
-    "bio": "TODO: escreva aqui uma bio curta, com duas ou três frases sobre o integrante.",
-    "photo": "/images/placeholder-member.svg"
+    "id": "heloyse",
+    "name": "Heloyse Angelina Ferreira",
+    "role": "Integrante do grupo",
+    "bio": "",
+    "photo": "/images/membros/heloyse.webp"
   },
   {
-    "id": "membro-3",
-    "name": "Integrante 3 (TODO)",
-    "role": "Função no grupo (TODO)",
-    "bio": "TODO: escreva aqui uma bio curta, com duas ou três frases sobre o integrante.",
-    "photo": "/images/placeholder-member.svg"
+    "id": "theo",
+    "name": "Theo Lonkoski",
+    "role": "Integrante do grupo",
+    "bio": "",
+    "photo": "/images/membros/theo.webp"
   },
   {
-    "id": "membro-4",
-    "name": "Integrante 4 (TODO)",
-    "role": "Função no grupo (TODO)",
-    "bio": "TODO: escreva aqui uma bio curta, com duas ou três frases sobre o integrante.",
-    "photo": "/images/placeholder-member.svg"
+    "id": "victor",
+    "name": "Victor Hugo",
+    "role": "Integrante do grupo",
+    "bio": "",
+    "photo": "/images/membros/victor.webp"
   },
   {
-    "id": "membro-5",
-    "name": "Integrante 5 (TODO)",
-    "role": "Função no grupo (TODO)",
+    "id": "david",
+    "name": "David",
+    "role": "Integrante do grupo",
     "bio": "TODO: escreva aqui uma bio curta, com duas ou três frases sobre o integrante.",
-    "photo": "/images/placeholder-member.svg"
+    "photo": "/images/membros/david.webp"
   }
 ]
