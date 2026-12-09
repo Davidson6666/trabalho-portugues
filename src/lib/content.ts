@@ -17,7 +17,6 @@ export interface SiteInfo {
   bookAuthor: string;
   theme: string;
   subtitle: string;
-  groupName: string;
   school: string;
   year: string;
 }
@@ -80,7 +79,6 @@ function loadContent(): Content {
     bookAuthor: str(s.bookAuthor, 'Machado de Assis'),
     theme,
     subtitle: str(s.subtitle, 'Trabalho de Língua Portuguesa · {tema}').replace('{tema}', theme),
-    groupName: str(s.groupName, 'Nosso grupo'),
     school: str(s.school),
     year: str(s.year),
   };
@@ -99,7 +97,7 @@ function loadContent(): Content {
   }));
 
   const nameOf = (id: string) => {
-    if (id === 'grupo') return `Texto coletivo · ${site.groupName}`;
+    if (id === 'grupo') return 'Texto coletivo';
     return members.find((m) => m.id === id)?.name ?? 'Autor a definir';
   };
 

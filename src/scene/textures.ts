@@ -45,15 +45,25 @@ export function leatherCover(title: string, author: string) {
   ctx.fillRect(0, 0, W, H);
   grain(ctx, W, H, 26, 1);
 
+  drawGold(ctx, W, H, title, author);
+  return finish(c);
+}
+
+/**
+ * Moldura, cantos e título dourados. Com `mask`, tudo é pintado em uma cor só
+ * (usado para os mapas de relevo e de brilho, que precisam do mesmo desenho).
+ */
+function drawGold(ctx: CanvasRenderingContext2D, W: number, H: number, title: string, author: string, mask?: string) {
+  const gold = mask ?? '#c9a45c';
   // Moldura dourada dupla
-  ctx.strokeStyle = '#c9a45c';
+  ctx.strokeStyle = gold;
   ctx.lineWidth = 6;
   ctx.strokeRect(46, 46, W - 92, H - 92);
   ctx.lineWidth = 2;
   ctx.strokeRect(64, 64, W - 128, H - 128);
 
   // Ornamentos nos cantos
-  ctx.fillStyle = '#c9a45c';
+  ctx.fillStyle = gold;
   ctx.font = '48px "IM Fell English", Georgia, serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -68,6 +78,11 @@ export function leatherCover(title: string, author: string) {
   // Título com sombra (efeito de gravação)
   const drawText = (text: string, y: number, size: number, font: string) => {
     ctx.font = `${size}px ${font}`;
+    if (mask) {
+      ctx.fillStyle = mask;
+      ctx.fillText(text, W / 2, y);
+      return;
+    }
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
     ctx.fillText(text, W / 2 + 2, y + 3);
     const tg = ctx.createLinearGradient(0, y - size / 2, 0, y + size / 2);
@@ -80,9 +95,55 @@ export function leatherCover(title: string, author: string) {
   const words = title.split(' ');
   const titleSize = Math.min(118, (W - 180) / Math.max(...words.map((w) => w.length)) * 1.75);
   words.forEach((w, i) => drawText(w, H * 0.36 + i * titleSize * 1.05, titleSize, '"IM Fell English SC", "IM Fell English", Georgia, serif'));
-  ctx.fillStyle = '#c9a45c';
+  ctx.fillStyle = gold;
   ctx.fillRect(W / 2 - 90, H * 0.36 + words.length * titleSize * 1.05 - 10, 180, 2);
   drawText(author, H * 0.36 + words.length * titleSize * 1.05 + 50, 42, '"IM Fell English", Georgia, serif');
+}
+
+/** Mapas de dados (não são cores): sem conversão de espaço de cor. */
+function finishData(c: HTMLCanvasElement, repeat = false) {
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = 4;
+  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
+/** Relevo do couro: poros finos e o desenho dourado em alto-relevo. */
+export function leatherBump(title: string, author: string, withGold = true) {
+  const W = 768;
+  const H = 1076;
+  const [c, ctx] = canvas(W, H);
+  ctx.fillStyle = '#7a7a7a';
+  ctx.fillRect(0, 0, W, H);
+  grain(ctx, W, H, 46, 1);
+  if (withGold) {
+    ctx.filter = 'blur(1.6px)'; // bordas suaves; sem suporte, só fica mais nítido
+    drawGold(ctx, W, H, title, author, '#ffffff');
+    ctx.filter = 'none';
+  }
+  return finishData(c);
+}
+
+/** Brilho da capa (canal verde = rugosidade): couro fosco, dourado polido. */
+export function leatherRough(title: string, author: string, withGold = true) {
+  const W = 768;
+  const H = 1076;
+  const [c, ctx] = canvas(W, H);
+  ctx.fillStyle = 'rgb(0,190,0)';
+  ctx.fillRect(0, 0, W, H);
+  if (withGold) drawGold(ctx, W, H, title, author, 'rgb(0,55,0)');
+  return finishData(c);
+}
+
+/** Sombra suave de contato sob o livro (só transparência; escurece a mesa). */
+export function contactShadow() {
+  const W = 256;
+  const H = 360;
+  const [c, ctx] = canvas(W, H);
+  ctx.shadowColor = 'rgba(0,0,0,1)';
+  ctx.shadowBlur = 30;
+  ctx.fillStyle = '#000';
+  ctx.fillRect(41, 45, 174, 270);
   return finish(c);
 }
 
