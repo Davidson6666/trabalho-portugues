@@ -81,28 +81,16 @@
     ]
   },
   {
-    "id": "resenha-david",
+    "id": "depoimento-david",
     "order": 7,
-    "title": "Resenha de Quincas Borba",
-    "genre": "Resenha",
+    "title": "Depoimento sobre Quincas Borba",
+    "genre": "Depoimento",
     "author": "david",
     "paragraphs": [
       "Quincas Borba conta a história de Rubião, um professor simples que herda a fortuna do amigo filósofo e vai morar no Rio de Janeiro. Lá, ele é enganado por pessoas que só querem o seu dinheiro. No final, perde tudo, inclusive a razão e a sanidade.",
       "O ponto mais forte do livro é a ironia. O narrador faz piadas o tempo todo, o que deixa a leitura mais leve, mesmo com um assunto triste. A ideia do humanitismo, com a frase “Ao vencedor, as batatas”, é uma crítica muito esperta à ganância e à vaidade das pessoas. Os personagens também são bem construídos, porque ninguém é realmente bom ou ruim, como na vida real.",
       "Entre os pontos negativos, o ritmo é irregular. Alguns trechos ficam parados e cheios de conversas que demoram a chegar a algum lugar. A linguagem da época também dificulta o entendimento e a leitura, e algumas piadas só são compreendidas depois de reler. Além disso, o final de Rubião é triste e difícil de acompanhar. Ao mesmo tempo que chega a ser revoltante, ele também nos prende e nos faz querer acompanhar o livro até o fim.",
       "Em geral, o livro vale a leitura. Não é uma obra fácil, mas recompensa quem tem paciência, principalmente quem gosta de críticas sociais."
-    ]
-  },
-  {
-    "id": "coletivo",
-    "order": 8,
-    "title": "Texto coletivo (TODO: título)",
-    "genre": "Texto coletivo",
-    "author": "grupo",
-    "paragraphs": [
-      "TODO: cole aqui o primeiro parágrafo do texto coletivo.",
-      "TODO: segundo parágrafo. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.",
-      "TODO: terceiro parágrafo. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus."
     ]
   }
 ]

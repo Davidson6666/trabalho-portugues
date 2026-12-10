@@ -1,20 +1,28 @@
 {
+  "about_subject": {
+    "title": "Apresentação da disciplina",
+    "paragraphs": [
+      "A disciplina de Língua Portuguesa acompanha os estudantes ao longo de toda a vida escolar, e não por acaso: é pela língua que lemos o mundo, expomos ideias, discordamos com respeito e construímos a nossa própria voz. Mais do que decorar regras de gramática, estudar português é aprender a pensar com clareza e a se expressar com precisão, seja numa redação, numa conversa ou numa entrevista de emprego.",
+      "No ensino médio, a disciplina se organiza em torno de três frentes que se completam: a leitura, a escrita e a reflexão sobre a língua. Na leitura, aprendemos a interpretar textos de gêneros variados, como notícias, crônicas, cartas, resenhas e romances, percebendo o que está dito e também o que fica nas entrelinhas. Na escrita, treinamos a organizar argumentos, a escolher as palavras certas e a revisar o que produzimos. Na reflexão sobre a língua, entendemos como ela funciona e como muda conforme o tempo, o lugar e a situação.",
+      "A literatura ocupa um espaço especial nesse caminho. Ler um romance do século XIX, como Quincas Borba, é viajar para outra época, com outros costumes, outro vocabulário e outras preocupações, e perceber que, no fundo, a vaidade, a ambição e a solidão continuam bem parecidas com as de hoje. O estudo dos movimentos literários, como o Romantismo, o Realismo e o Modernismo, mostra que cada geração escreve de acordo com o seu tempo e, ao mesmo tempo, dialoga com tudo o que veio antes.",
+      "Aprender literatura também exige paciência. A linguagem de épocas passadas pode parecer difícil no começo, e algumas piadas e ironias só são compreendidas depois de uma segunda leitura. É justamente aí que a disciplina nos ensina a ler com atenção, a pesquisar o que não conhecemos e a conversar com os colegas e com o professor para construir sentidos em conjunto. A leitura deixa de ser uma obrigação e passa a ser uma descoberta.",
+      "Este trabalho nasceu desse aprendizado. Ao produzir uma carta, um diário e depoimentos sobre o romance de Machado de Assis, o grupo colocou em prática o que a disciplina propõe: ler, interpretar, imaginar, escrever e revisar. Cada texto deste livro é uma tentativa de dialogar com a obra e de mostrar, a seu modo, que a língua portuguesa é uma ferramenta viva, criativa e capaz de aproximar pessoas de épocas muito diferentes."
+    ]
+  },
   "about_book": {
     "title": "Sobre o livro",
-    "todo": "TODO revisar",
     "paragraphs": [
       "Quincas Borba é um romance de Machado de Assis publicado em 1891. A história acompanha Rubião, um professor de Barbacena que herda uma grande fortuna do amigo Quincas Borba, filósofo excêntrico que criou o Humanitismo, e se muda para o Rio de Janeiro, onde é cercado de interesses e falsas amizades.",
       "O livro é considerado uma continuação espiritual de Memórias Póstumas de Brás Cubas.",
-      "[TODO revisar: acrescentar um parágrafo sobre a importância da obra para o tema do trabalho.]"
+      "Para o tema deste trabalho, a obra é um ótimo ponto de partida: com ironia, Machado de Assis critica a ganância, a vaidade e as falsas amizades, assuntos que continuam atuais e que rendem cartas, diários e opiniões de leitores muito diferentes entre si."
     ]
   },
   "about_author": {
     "title": "Sobre o autor",
-    "todo": "TODO revisar",
     "paragraphs": [
       "Joaquim Maria Machado de Assis nasceu no Rio de Janeiro em 1839 e morreu na mesma cidade em 1908. Filho de um pintor de paredes e de uma lavadeira, tornou-se um dos maiores nomes da literatura brasileira, com obras como Memórias Póstumas de Brás Cubas, Quincas Borba e Dom Casmurro.",
       "Foi o fundador e primeiro presidente da Academia Brasileira de Letras.",
-      "[TODO revisar: acrescentar um parágrafo sobre o estilo do autor.]"
+      "O estilo de Machado é marcado pela ironia fina, pelo humor sutil e pela análise psicológica dos personagens. O narrador conversa com o leitor, faz digressões e zomba das fraquezas humanas sem nunca dizer tudo às claras, o que exige uma leitura atenta e premia quem lê nas entrelinhas."
     ]
   },
   "author_photos": [

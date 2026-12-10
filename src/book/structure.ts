@@ -1,7 +1,7 @@
 /**
  * Ordem das seções do livro, montada a partir do conteúdo.
  *
- * Folha de rosto → Sumário → Sobre o livro → Sobre o autor →
+ * Folha de rosto → Sumário → Apresentação da disciplina → Sobre o livro → Sobre o autor →
  * Integrantes (abertura + 1 página por membro) → Textos (abertura + textos) → Créditos
  *
  * Seções com `toc` aparecem no sumário. Seções com `flow` são paginadas
@@ -33,6 +33,13 @@ function flowOf(paragraphs: string[]): Block[] {
 
 export function buildSections(c: Content): Section[] {
   const body: Section[] = [];
+
+  body.push({
+    id: 'apresentacao-da-disciplina',
+    toc: { label: c.aboutSubject.title, level: 0 },
+    running: c.aboutSubject.title,
+    flow: [{ t: 'heading', kicker: 'A disciplina', title: c.aboutSubject.title }, ...flowOf(c.aboutSubject.paragraphs)],
+  });
 
   body.push({
     id: 'sobre-o-livro',

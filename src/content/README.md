@@ -25,7 +25,6 @@ Com `npm run dev` rodando, o site recarrega sozinho.
 - `author_photos`: fotos do autor. Cada item tem `src` (caminho da imagem) e `caption` (legenda com a fonte).
   - Pode ter de 0 a 3 fotos. Para remover, apague o item da lista.
 
-O campo `todo` é só um lembrete; pode apagar quando revisar o texto.
 Se `paragraphs` ficar vazio, a página mostra "Conteúdo em breve" em vez de quebrar.
 
 ## Integrantes (`members.json`)

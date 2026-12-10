@@ -51,6 +51,7 @@ export interface Text {
 
 export interface Content {
   site: SiteInfo;
+  aboutSubject: FrontPage;
   aboutBook: FrontPage;
   aboutAuthor: FrontPage;
   authorPhotos: Photo[];
@@ -115,6 +116,7 @@ function loadContent(): Content {
 
   return {
     site,
+    aboutSubject: normalizeFront(f.about_subject, 'Apresentação da disciplina'),
     aboutBook: normalizeFront(f.about_book, 'Sobre o livro'),
     aboutAuthor: normalizeFront(f.about_author, 'Sobre o autor'),
     authorPhotos,

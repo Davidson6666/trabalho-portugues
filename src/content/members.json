@@ -3,35 +3,35 @@
     "id": "gabriel",
     "name": "Gabriel",
     "role": "Integrante do grupo",
-    "bio": "Sorri como quem já leu o livro inteiro e ainda acha que a prova vai ser tranquila. Os óculos denunciam: enxergou o fim do Rubião a três capítulos de distância e não avisou ninguém.",
+    "bio": "Meu nome é Gabriel, tenho 18 anos e estudo na UTFPR. No meu tempo livre, gosto de ouvir música, assistir séries e filmes, jogar e passar tempo com os amigos e a família.",
     "photo": "/images/membros/gabriel.webp"
   },
   {
     "id": "heloyse",
     "name": "Heloyse Angelina Ferreira",
     "role": "Integrante do grupo",
-    "bio": "Apoia o rosto na mão com a calma de quem sabe que o humanitismo vence de qualquer jeito. Fala de dinheiro e falsos amigos com ar de quem entende do assunto, mas é a única que sentiu dó do cachorro.",
+    "bio": "Meu nome é Heloyse Angelina Ferreira, tenho 18 anos e estudo na UTFPR-CM. No meu tempo livre gosto de cozinhar, dormir, jogar e passar tempo com minha família e meus cachorros.",
     "photo": "/images/membros/heloyse.webp"
   },
   {
     "id": "theo",
     "name": "Theo Lonkoski",
     "role": "Integrante do grupo",
-    "bio": "Uma mão na cabeça, fone no ouvido, cara de quem ainda pergunta se Machado de Assis tem versão em podcast. Ouviu “ao vencedor, as batatas” e ficou na dúvida se a batata era dele.",
+    "bio": "Meu nome é Theo Lonkoski, tenho 18 anos e estudo na UTFPR. No meu tempo livre, gosto de ouvir música, assistir séries e filmes, jogar e passar tempo com os amigos e a família.",
     "photo": "/images/membros/theo.webp"
   },
   {
     "id": "victor",
-    "name": "Victor Hugo",
+    "name": "Victor Hugo Freire Ribeiro",
     "role": "Integrante do grupo",
-    "bio": "Aparece de perfil e na penumbra, como o narrador que prefere incomodar a ser simpático. O fotógrafo, pelo visto, também não tinha pressa de acender a luz.",
+    "bio": "Meu nome é Victor Hugo Freire Ribeiro, tenho 18 anos e estou concluindo o terceiro ano do curso Técnico Integrado em Informática para a Internet na UTFPR. No meu tempo livre, gosto de ficar à toa, assistir séries e filmes, ouvir música, ir à academia e jogar.",
     "photo": "/images/membros/victor.webp"
   },
   {
     "id": "david",
-    "name": "David",
+    "name": "David Schmidt",
     "role": "Integrante do grupo",
-    "bio": "Almoça ao ar livre, à sombra de uma árvore, com a serenidade de um Rubião antes da herança. Para ele, ao vencedor, as batatas, mas o frango é sagrado e ninguém toca.",
+    "bio": "Meu nome é David Schmidt, tenho 18 anos e estudo na UTFPR. No meu tempo livre, gosto de ouvir música, assistir séries e filmes, jogar e passar tempo com os amigos e a família.",
     "photo": "/images/membros/david.webp"
   }
 ]
