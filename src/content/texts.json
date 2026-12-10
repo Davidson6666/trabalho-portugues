@@ -1,7 +1,41 @@
 [
   {
-    "id": "depoimento-theo",
+    "id": "carta",
     "order": 1,
+    "title": "Carta de Sofia a Carlos Maria",
+    "genre": "Carta",
+    "author": "grupo",
+    "paragraphs": [
+      "Flamengo, 14 de março de 1869.",
+      "Meu caro Carlos Maria,",
+      "Não fui ao cais hoje. Disse a todos que estava doente, mas a verdade é que não teria coragem de vê-lo partir. Enquanto escrevo, o navio deve estar à vista, levando o senhor e a minha prima para longe. Fico à janela, lembrando a noite do baile, a nossa valsa e as palavras que o senhor me disse e que nunca esqueci.",
+      "Dançamos tanto que as outras senhoras já cochichavam. Então o senhor me contou que, numa noite clara, ficou quase uma hora entre o mar e a minha casa, só para ver a minha janela. Fingi não dar importância, mas na manhã seguinte fiquei horas à janela, repetindo essas palavras baixinho. Jurei pela alma de minha mãe que não pensaria mais nisso, e quebrei o juramento no mesmo dia.",
+      "Depois, o senhor esfriou. Passava por mim com a cortesia de sempre, educada e distante, como se nada tivesse acontecido. Inventei mil razões: o medo do escândalo, o respeito ao meu marido, a ideia de que eu tinha entendido mal. Nunca soube qual era a verdadeira.",
+      "E veja a ironia: fui eu mesma quem ajudou a casá-lo com Maria Benedita. Cuidei do enxoval, beijei a noiva e sorri na igreja. Ela o ama de verdade, com aquele amor simples de moça da roça, sem cálculos nem segredos. Seja bom para ela. Ela merece o que eu não pude ter.",
+      "Quanto a mim, fico. Fico com o Cristiano, com as visitas, com os bailes e com o pobre Rubião, que me olha como eu um dia olhei para o senhor. A vida segue, e uma senhora casada aprende cedo a guardar certas lembranças no fundo da gaveta, junto com as luvas daquela noite.",
+      "Não me responda. Peço apenas que queime esta carta depois de lê-la. Que ela fique só na sua memória, como a nossa valsa fica na minha.",
+      "Boa viagem. Seja feliz.",
+      "Sua verdadeira amiga,",
+      "Sofia"
+    ]
+  },
+  {
+    "id": "diario",
+    "order": 2,
+    "title": "Diário de Rubião",
+    "genre": "Diário",
+    "author": "grupo",
+    "paragraphs": [
+      "Botafogo, janeiro de 1870.",
+      "Hoje mandei vir o barbeiro da rua do Ouvidor, um francês chamado Lucien. Raspei a barba e deixei só o bigode e a pera. Quando me olhei no espelho, não vi o professor de Barbacena. Vi um imperador. Os amigos disseram que fiquei mais moderno. Tolos! Não percebem quem têm à mesa.",
+      "O Quincas Borba ganiu a manhã inteira, como se me estranhasse. Ou será o outro Quincas, o filósofo, que me olha pelos olhos do cão? Ele me ensinou que Humanitas está em tudo. Se está em tudo, por que não estaria num imperador? E por que não mais em mim?",
+      "Lembro do campo de batatas e das duas tribos famintas. Eu desci de Minas e comi as batatas da Corte. Venci. Ao vencedor, as batatas e a coroa!",
+      "Dizem na rua que ando fora de mim. Pobres criaturas! Loucura é não saber quem se é, e eu nunca soube tão bem. Já ouço trombetas ao acordar e vejo súditos em cada esquina. Mas sou magnânimo: perdoo a todos, contanto que me chamem de Majestade, ao menos quando eu estiver olhando."
+    ]
+  },
+  {
+    "id": "depoimento-theo",
+    "order": 3,
     "title": "Depoimento sobre Quincas Borba",
     "genre": "Depoimento",
     "author": "theo",
@@ -12,7 +46,7 @@
   },
   {
     "id": "depoimento-heloyse",
-    "order": 2,
+    "order": 4,
     "title": "Depoimento da leitura de Quincas Borba",
     "genre": "Depoimento",
     "author": "heloyse",
@@ -25,7 +59,7 @@
   },
   {
     "id": "depoimento-victor",
-    "order": 3,
+    "order": 5,
     "title": "Depoimento sobre Quincas Borba",
     "genre": "Depoimento",
     "author": "victor",
@@ -37,7 +71,7 @@
   },
   {
     "id": "depoimento-gabriel",
-    "order": 4,
+    "order": 6,
     "title": "Depoimento sobre Quincas Borba",
     "genre": "Depoimento",
     "author": "gabriel",
@@ -47,19 +81,21 @@
     ]
   },
   {
-    "id": "texto-5",
-    "order": 5,
-    "title": "Depoimento de David (TODO)",
-    "genre": "Depoimento",
+    "id": "resenha-david",
+    "order": 7,
+    "title": "Resenha de Quincas Borba",
+    "genre": "Resenha",
     "author": "david",
     "paragraphs": [
-      "TODO: cole aqui o primeiro parágrafo do texto.",
-      "TODO: segundo parágrafo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
+      "Quincas Borba conta a história de Rubião, um professor simples que herda a fortuna do amigo filósofo e vai morar no Rio de Janeiro. Lá, ele é enganado por pessoas que só querem o seu dinheiro. No final, perde tudo, inclusive a razão e a sanidade.",
+      "O ponto mais forte do livro é a ironia. O narrador faz piadas o tempo todo, o que deixa a leitura mais leve, mesmo com um assunto triste. A ideia do humanitismo, com a frase “Ao vencedor, as batatas”, é uma crítica muito esperta à ganância e à vaidade das pessoas. Os personagens também são bem construídos, porque ninguém é realmente bom ou ruim, como na vida real.",
+      "Entre os pontos negativos, o ritmo é irregular. Alguns trechos ficam parados e cheios de conversas que demoram a chegar a algum lugar. A linguagem da época também dificulta o entendimento e a leitura, e algumas piadas só são compreendidas depois de reler. Além disso, o final de Rubião é triste e difícil de acompanhar. Ao mesmo tempo que chega a ser revoltante, ele também nos prende e nos faz querer acompanhar o livro até o fim.",
+      "Em geral, o livro vale a leitura. Não é uma obra fácil, mas recompensa quem tem paciência, principalmente quem gosta de críticas sociais."
     ]
   },
   {
     "id": "coletivo",
-    "order": 6,
+    "order": 8,
     "title": "Texto coletivo (TODO: título)",
     "genre": "Texto coletivo",
     "author": "grupo",
